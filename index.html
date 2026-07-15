@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- ==================== PROFILE SELECTOR SCREEN ==================== -->
+    <div class="profile-screen" id="profileScreen">
+        <div class="profile-screen-content">
+            <h1 class="profile-screen-title">Who's watching?</h1>
+            <div class="profile-list" id="profileList"></div>
+            <button class="manage-profiles-btn" id="manageProfilesBtn">Manage Profiles</button>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN APP (hidden until profile selected) ==================== -->
+    <div class="app-container" id="appContainer" style="display:none;">
+
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="nav-left">
+                <h1 class="logo">NETFLIX</h1>
+                <ul class="nav-links">
+                    <li class="active" data-filter="home"><a href="#">Home</a></li>
+                    <li data-filter="tv"><a href="#">TV Shows</a></li>
+                    <li data-filter="movies"><a href="#">Movies</a></li>
+                    <li data-filter="new"><a href="#">New & Popular</a></li>
+                    <li data-filter="mylist"><a href="#" id="myListBtn">My List</a></li>
+                </ul>
+            </div>
+            <div class="nav-right">
+                <div class="search-box" id="searchBox">
+                    <i class="fas fa-search search-icon" id="searchIcon"></i>
+                    <input type="text" id="searchInput" placeholder="Titles, people, genres" autocomplete="off">
+                    <i class="fas fa-times close-search" id="closeSearch"></i>
+                </div>
+                <i class="fas fa-bell notification"></i>
+                <div class="profile-dropdown">
+                    <img src="" alt="Profile" class="profile-img" id="navProfileImg">
+                    <i class="fas fa-caret-down"></i>
+                    <div class="dropdown-menu">
+                        <a href="#" id="manageProfilesLink"><i class="fas fa-user"></i> Manage Profiles</a>
+                        <a href="#" id="favoritesLink"><i class="fas fa-heart"></i> My Favorites</a>
+                        <a href="#"><i class="fas fa-question-circle"></i> Help Center</a>
+                        <a href="#" id="switchProfileLink"><i class="fas fa-exchange-alt"></i> Switch Profile</a>
+                        <a href="#" id="logoutLink"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-gradient"></div>
+            <div class="hero-content">
+                <h1 class="hero-title" id="heroTitle">Loading...</h1>
+                <p class="hero-description" id="heroDescription"></p>
+                <div class="hero-buttons">
+                    <button class="btn btn-play" id="heroPlayBtn">
+                        <i class="fas fa-play"></i> Play
+                    </button>
+                    <button class="btn btn-info" id="heroInfoBtn">
+                        <i class="fas fa-info-circle"></i> More Info
+                    </button>
+                </div>
+                <div class="hero-meta" id="heroMeta"></div>
+            </div>
+            <div class="hero-fade"></div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Search Results -->
+            <section class="row" id="searchResults" style="display:none;">
+                <h2 class="row-title">Search Results</h2>
+                <div class="row-posters" id="searchResultsPosters"></div>
+            </section>
+
+            <!-- Trending Now -->
+            <section class="row content-row" data-type="home,tv,movies,new" id="trendingRow">
+                <h2 class="row-title">Trending Now</h2>
+                <div class="row-posters" id="trendingPosters"></div>
+            </section>
+
+            <!-- Popular TV Shows -->
+            <section class="row content-row" data-type="home,tv" id="tvRow">
+                <h2 class="row-title">Popular TV Shows</h2>
+                <div class="row-posters" id="tvPosters"></div>
+            </section>
+
+            <!-- Top Rated Movies -->
+            <section class="row content-row" data-type="home,movies" id="topRatedRow">
+                <h2 class="row-title">Top Rated Movies</h2>
+                <div class="row-posters" id="topRatedPosters"></div>
+            </section>
+
+            <!-- Action Movies -->
+            <section class="row content-row" data-type="home,movies" id="actionRow">
+                <h2 class="row-title">Action & Adventure</h2>
+                <div class="row-posters" id="actionPosters"></div>
+            </section>
+
+            <!-- Comedy Movies -->
+            <section class="row content-row" data-type="home,movies" id="comedyRow">
+                <h2 class="row-title">Comedy Movies</h2>
+                <div class="row-posters" id="comedyPosters"></div>
+            </section>
+
+            <!-- Horror Movies -->
+            <section class="row content-row" data-type="home,movies" id="horrorRow">
+                <h2 class="row-title">Horror Movies</h2>
+                <div class="row-posters" id="horrorPosters"></div>
+            </section>
+
+            <!-- Romance Movies -->
+            <section class="row content-row" data-type="home,movies" id="romanceRow">
+                <h2 class="row-title">Romance Movies</h2>
+                <div class="row-posters" id="romancePosters"></div>
+            </section>
+
+            <!-- Documentaries -->
+            <section class="row content-row" data-type="home,movies" id="docRow">
+                <h2 class="row-title">Documentaries</h2>
+                <div class="row-posters" id="docPosters"></div>
+            </section>
+
+            <!-- My Favorites -->
+            <section class="row" id="favoritesSection" style="display:none;">
+                <h2 class="row-title"><i class="fas fa-heart"></i> My Favorites</h2>
+                <div class="row-posters" id="favoritesPosters"></div>
+                <p class="empty-msg" id="emptyFavMsg" style="display:none;">No favorites yet. Click the heart icon on any movie to add it here.</p>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Audio Description</a>
+                    <a href="#">Help Center</a>
+                    <a href="#">Gift Cards</a>
+                    <a href="#">Media Center</a>
+                    <a href="#">Investor Relations</a>
+                    <a href="#">Jobs</a>
+                    <a href="#">Terms of Use</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Legal Notices</a>
+                    <a href="#">Cookie Preferences</a>
+                    <a href="#">Corporate Information</a>
+                    <a href="#">Contact Us</a>
+                </div>
+                <p class="footer-copy">Netflix Clone &mdash; Built for learning purposes</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ==================== MOVIE DETAIL MODAL ==================== -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="movieModal">
+            <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+            <div class="modal-backdrop" id="modalBackdrop"></div>
+            <div class="modal-content">
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <div class="modal-buttons">
+                    <button class="btn btn-play modal-btn" id="modalPlayBtn">
+                        <i class="fas fa-play"></i> Play
+                    </button>
+                    <button class="btn btn-fav modal-btn" id="modalFavBtn">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <button class="btn btn-trailer modal-btn" id="modalTrailerBtn">
+                        <i class="fas fa-film"></i> Trailer
+                    </button>
+                </div>
+                <div class="modal-info">
+                    <span class="modal-match" id="modalMatch"></span>
+                    <span class="modal-year" id="modalYear"></span>
+                    <span class="modal-rating" id="modalRating"></span>
+                    <span class="modal-duration" id="modalDuration"></span>
+                </div>
+                <p class="modal-description" id="modalDescription"></p>
+                <div class="modal-details">
+                    <p><span class="label">Genres:</span> <span id="modalGenres"></span></p>
+                    <p><span class="label">Cast:</span> <span id="modalCast"></span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TRAILER MODAL ==================== -->
+    <div class="trailer-overlay" id="trailerOverlay">
+        <div class="trailer-container">
+            <button class="trailer-close" id="trailerClose"><i class="fas fa-times"></i></button>
+            <div class="trailer-wrapper" id="trailerWrapper"></div>
+        </div>
+    </div>
+
+    <!-- ==================== PROFILE MANAGE MODAL ==================== -->
+    <div class="profile-modal-overlay" id="profileModalOverlay">
+        <div class="profile-modal">
+            <div class="profile-modal-header">
+                <h2 id="profileModalTitle">Add Profile</h2>
+                <button class="profile-modal-close" id="profileModalClose"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="profile-modal-body">
+                <div class="profile-avatar-preview">
+                    <img src="" alt="" id="profileAvatarPreview">
+                </div>
+                <div class="profile-form">
+                    <label for="profileNameInput">Name</label>
+                    <input type="text" id="profileNameInput" placeholder="Enter profile name" maxlength="20">
+                    <label>Choose Avatar</label>
+                    <div class="avatar-grid" id="avatarGrid"></div>
+                </div>
+            </div>
+            <div class="profile-modal-footer">
+                <button class="profile-btn profile-btn-save" id="profileSaveBtn">Save</button>
+                <button class="profile-btn profile-btn-cancel" id="profileCancelBtn">Cancel</button>
+                <button class="profile-btn profile-btn-delete" id="profileDeleteBtn" style="display:none;">Delete Profile</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
